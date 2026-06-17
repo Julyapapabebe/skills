@@ -1,0 +1,15 @@
+# Netlify 배포 설정
+# 빌드 결과물(dist)을 정적 사이트로 서빙합니다. 실시간 동기화는
+# Firebase Realtime Database가 담당하므로 호스팅과 DB는 분리되어 있습니다.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA 라우팅: 새로고침/직접 접속(/host, /play, /?room=4821)에서
+# 404가 나지 않도록 모든 경로를 index.html 로 보냅니다.
+# (public/_redirects 와 동일한 역할 — 둘 중 하나만 있어도 됩니다.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
